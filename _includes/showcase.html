@@ -1,16 +1,53 @@
-<section class="hero is-fullheight has-text-centered" id="hero">
-  <div class="hero-body">
-    <div class="container">
-      <h1 class="title has-text-white is-size-1 is-uppercase has-text-weight-bold">
-        {{site.title}}
-      </h1>
-      <h3 class="subtitle has-text-white-bis is-uppercase has-text-weight-medium is-marginless">
-        {{site.description}}
-      </h3>
-      <hr>
-      <a href="{{site.url}}{{site.baseurl}}/#about"
-        class="button is-white is-rounded is-outlined is-uppercase has-text-weight-normal">Read More</a>
-      </a>
+<section class="hero">
+  <div class="hero-bg" style="background-image: url('{{ site.heroimage | relative_url }}');" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="container hero-content">
+    <span class="hero-eyebrow">Skeikampen · Gausdal</span>
+    <h1>{{ site.title }}</h1>
+    <p class="hero-lead">{{ site.description }}. Her finner du praktisk hytteinformasjon, vær og løypestatus, nyheter og kontaktinformasjon til styret.</p>
+    <div class="hero-actions">
+      <a href="{{ '/FAQ' | relative_url }}" class="btn btn-light">Ofte stilte spørsmål (FAQ)</a>
+      <a href="{{ '/#vaer-loyper' | relative_url }}" class="btn btn-outline-light">Vær og skiløyper</a>
     </div>
   </div>
 </section>
+
+<div class="quick-strip">
+  <div class="container">
+    <div class="grid-3">
+      <a class="card card-link" href="{{ '/FAQ#vann' | relative_url }}">
+        <span class="icon-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <h3>Mistet vannet etter strømbrudd?</h3>
+        <p>Se steg-for-steg veiledning med bilde av stoppekran og bryter for å få vannet tilbake.</p>
+        <span class="card-cta">Se veiledning &rarr;</span>
+      </a>
+
+      <a class="card card-link" href="{{ '/FAQ#fargekoder' | relative_url }}">
+        <span class="icon-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/>
+            <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/>
+          </svg>
+        </span>
+        <h3>Fargekoder for hyttene</h3>
+        <p>Oversikt over Jotun Trebitt-beisfargene som ble valgt for trinn 1 i Stavtaket.</p>
+        <span class="card-cta">Se fargekoder &rarr;</span>
+      </a>
+
+      <a class="card card-link" href="{{ '/tips' | relative_url }}">
+        <span class="icon-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+          </svg>
+        </span>
+        <h3>Turtips og aktiviteter</h3>
+        <p>Anbefalinger til turer og aktiviteter i og rundt Skeikampen og Gausdal.</p>
+        <span class="card-cta">Se turtips &rarr;</span>
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,56 +1,50 @@
-<nav class="navbar is-black is-fixed-top" role="navigation" aria-label="main navigation" id="navbar">
-    <div class="container">
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+          <path d="M10 48L26 20l10 17 5-8 13 19H10z" fill="#f7f5f0"/>
+          <path d="M26 20l-5.5 9.6 3.5 2.4 3.5-2.8 3.2 2.3L26 20z" fill="#b86b35"/>
+        </svg>
+      </span>
+      <span>{{ site.title }}</span>
+    </a>
 
-        <!-- logo or branding image on left side -->
-        <div class="navbar-brand">
-            <a class="navbar-item"
-                href="{% if page.layout == 'default' %}{{site.url}}{{site.baseurl}}/#{% else %}{{site.url}}{{site.baseurl}}/{% endif %}">
-                <strong>{{site.title}}</strong>
-            </a>
-            <div class="navbar-burger" data-target="navbar-menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
+    <button class="nav-toggle" type="button" aria-label="Åpne meny" aria-expanded="false" aria-controls="primary-nav">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
 
-        <!-- children of navbar-menu must be navbar-start and/or navbar-end -->
-        <div class="navbar-menu has-background-black" id="navbar-menu">
-            <!-- navbar items | left side -->
-            <!-- <div class="navbar-start">
-            </div> -->
-            <!-- navbar items | right side -->
-            <div class="navbar-end">
-                <a class="navbar-item {% if page.layout == 'default' %}is-active{% endif %}"
-                    href="{% if page.layout == 'default' %}{{site.url}}{{site.baseurl}}/#{% else %}{{site.url}}{{site.baseurl}}/{% endif %}">HOME</a>
-                <a class="navbar-item" href="{{site.url}}{{site.baseurl}}/#about">ABOUT</a>
-                <a class="navbar-item" href="{{site.url}}{{site.baseurl}}/#contact">CONTACT</a>
-                <a class="navbar-item {% if page.layout == 'blog' %}is-active{% endif %}"
-                    href="{{site.url}}{{site.baseurl}}/blog">BLOG</a>
-                {% include dropdown.html %}
-            </div>
-
-        </div>
-    </div>
-</nav>
-<!-- Bulma Navbar JS -->
+    <nav aria-label="Hovedmeny">
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="{{ '/' | relative_url }}" class="{% if page.layout == 'default' %}is-active{% endif %}">Hjem</a></li>
+        <li><a href="{{ '/#vaer-loyper' | relative_url }}">Vær &amp; løyper</a></li>
+        <li><a href="{{ '/#styret' | relative_url }}">Styret</a></li>
+        <li><a href="{{ '/blog' | relative_url }}" class="{% if page.layout == 'blog' or page.layout == 'post' %}is-active{% endif %}">Nyheter</a></li>
+        <li><a href="{{ '/FAQ' | relative_url }}" class="{% if page.url == '/FAQ' or page.url == '/FAQ.html' %}is-active{% endif %}">FAQ</a></li>
+        <li><a href="{{ '/tips' | relative_url }}" class="{% if page.layout == 'tips' %}is-active{% endif %}">Turtips</a></li>
+        <li><a href="{{ '/#kontakt' | relative_url }}">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        /* Get all "navbar-burger" elements */
-        var $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
-        /* Check if there are any navbar burgers */
-        if ($navbarBurgers.length > 0) {
-            /* Add a click event on each of them */
-            $navbarBurgers.forEach(function ($el) {
-                $el.addEventListener('click', function () {
-                    /* Get the target from the "data-target" attribute */
-                    var target = $el.dataset.target;
-                    var $target = document.getElementById(target);
-                    /* Toggle the class on both the "navbar-burger" and the "navbar-menu" */
-                    $el.classList.toggle('is-active');
-                    $target.classList.toggle('is-active');
-                });
-            });
-        }
+  document.addEventListener('DOMContentLoaded', function () {
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('primary-nav');
+    if (!toggle || !nav) return;
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  });
 </script>

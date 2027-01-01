@@ -1,40 +1,39 @@
 ---
 layout: compress
 ---
-
 <!DOCTYPE html>
-<html>
+<html lang="nb">
 {% include head.html %}
-
 <body>
   {% include navbar.html %}
-  {% include showcase.html %}
-  {% include about.html %}
-  {% include contact.html %}
-  <!--Footer begins here-->
+  <main>
+    {% include showcase.html %}
+    {% include vaer-loyper.html %}
+
+    {% if site.posts.size > 0 %}
+    <section class="section" id="nyheter">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Siste nytt</span>
+            <h2 class="section-title">Nyheter og kunngjøringer</h2>
+            <p class="section-subtitle">Aktuelle meldinger fra foreningen om drift, vei og felles prosjekter.</p>
+          </div>
+          <a href="{{ '/blog' | relative_url }}" class="btn btn-outline">Alle nyheter &rarr;</a>
+        </div>
+
+        <div class="grid-2">
+          {% for post in site.posts limit: 2 %}
+            {% include blog-card.html %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% include styret.html %}
+    {% include contact.html %}
+  </main>
   {% include footer.html %}
 </body>
-<script>
-  window.addEventListener("scroll", function (event) {
-    var scroll = this.scrollY;
-    var item = document.getElementsByClassName('navbar-item');
-    /* console.log(scroll); */
-    if (scroll < 565) {
-      item[1].classList.add('is-active');
-      item[2].classList.remove('is-active');
-      item[3].classList.remove('is-active');
-    }
-    if (scroll > 565 && scroll < 1130) {
-      item[1].classList.remove('is-active');
-      item[2].classList.add('is-active');
-      item[3].classList.remove('is-active');
-    }
-    if (scroll > 1130) {
-      item[1].classList.remove('is-active');
-      item[2].classList.remove('is-active');
-      item[3].classList.add('is-active');
-    }
-  });
-</script>
-
 </html>

@@ -1,0 +1,33 @@
+<section class="section section-alt" id="styret">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Organisasjon</span>
+        <h2 class="section-title">Styret i Stavtaket Vel og Hytteforening</h2>
+        <p class="section-subtitle">Styret velges av årsmøtet og arbeider for godt naboskap, felles vedlikehold og trivsel i hyttefeltet.</p>
+      </div>
+    </div>
+
+    <div class="board-grid">
+      {% for medlem in site.data.styret %}
+      <div class="card board-card">
+        <span class="board-role">{{ medlem.rolle }}</span>
+        <h3 class="board-name">{{ medlem.navn }}</h3>
+        {% if medlem.ansvar %}
+        <p>{{ medlem.ansvar }}</p>
+        {% endif %}
+        {% if medlem.epost %}
+        <a class="card-cta" href="mailto:{{ medlem.epost }}">{{ medlem.epost }}</a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="board-note">
+      <p>Har du innspill til årsmøtet, spørsmål om vei og vedlikehold eller saker styret bør se på? Ta kontakt med oss på e-post.</p>
+      {% if site.email %}
+      <a class="btn btn-primary" href="mailto:{{ site.email }}?subject=Henvendelse%20til%20styret%20i%20Stavtaket">Kontakt styret</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
