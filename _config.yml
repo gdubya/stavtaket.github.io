@@ -59,6 +59,8 @@ defaults:
 
 # Ekskluderte filer
 exclude:
+  - AGENTS.md
+  - README.md
   - .sass-cache/
   - .jekyll-cache/
   - gemfiles/
