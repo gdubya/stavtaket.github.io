@@ -1,43 +1,59 @@
 ---
 layout: compress
 ---
-
 <!DOCTYPE html>
-<html>
-
+<html lang="nb">
 {% include head.html %}
-
 <body>
-    {% include navbar.html %}
-
-    <section class="hero is-fullheight" id="blog">
-        <div class="hero-body">
-            <div class="container">
-                {% include blogpage-heading.html %}
-            </div>
-        </div>
-        <div id="results-container"></div>
-        <!--Blog Cards Section-->
-        {% for post in site.posts %}
-            {% include blog-card.html %}
-        {% endfor %}
-        </div>
+  {% include navbar.html %}
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>{{ page.title }}</h1>
+        {% if page.description %}
+        <p>{{ page.description }}</p>
+        {% endif %}
+      </div>
     </section>
-    <br>
-    <!--Footer begins here-->
-    {% include footer.html %}
-    <script src="{{site.url}}{{site.baseurl}}/assets/js/simple-jekyll-search.js"></script>
 
-    <script>
-        SimpleJekyllSearch({
-            searchInput: document.getElementById('search'),
-            resultsContainer: document.getElementById('results-container'),
-            json: '{{site.url}}{{site.baseurl}}/search.json',
-            searchResultTemplate: '<div style="border: 0.15rem dashed black" class="searchResult columns has-text-centered" id="blog-card"><div class="column is-marginless is-paddingless is-one-third-desktop is-one-third-fullhd is-one-third-tablet"><div class="image is-16by9" style="background-image: url({image});"></div></div><a href="{url}"><div class="column has-text-left-desktop has-text-left-tablet"><h1 class="title is-size-4-touch">{title}</h1><div class="content has-text-grey">{content}<hr class="has-background-grey"><span class="has-text-grey">Published on <span class="has-text-weight-semibold">{date}</span></span> | <i class="fas fa-clock"></i> <span class="has-text-weight-semibold">{readtime} min</span> read</div></div></a></div>',
-            noResultsText: '<div class="subtitle has-text-centered is-uppercase">No Results Found</div><hr class="has-background-black" style="margin: 0.5rem 5rem 2.5rem 5rem">',
-            fuzzy: true,
-        });
-    </script>
+    <section class="section">
+      <div class="container">
+        {% include search.html %}
+        <div id="results-container" class="search-results"></div>
+
+        <div id="all-posts" class="grid-2">
+          {% for post in site.posts %}
+            {% include blog-card.html %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+  {% include footer.html %}
+
+  <script src="{{ '/assets/js/simple-jekyll-search.js' | relative_url }}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var input = document.getElementById('search-input');
+      var results = document.getElementById('results-container');
+      var allPosts = document.getElementById('all-posts');
+      if (!input || !results) return;
+
+      SimpleJekyllSearch({
+        searchInput: input,
+        resultsContainer: results,
+        json: '{{ "/search.json" | relative_url }}',
+        searchResultTemplate: '<a class="card card-link post-card" href="{url}" style="margin-bottom: 1rem;"><div class="post-card-body"><div class="post-meta"><span>Publisert {date}</span><span>&middot;</span><span>{readtime} min lesetid</span></div><h3>{title}</h3><p>{content}</p><span class="card-cta">Les mer &rarr;</span></div></a>',
+        noResultsText: '<div class="search-empty">Ingen nyheter matchet søket ditt.</div>',
+        fuzzy: true
+      });
+
+      input.addEventListener('input', function () {
+        if (allPosts) {
+          allPosts.style.display = input.value.trim().length > 0 ? 'none' : '';
+        }
+      });
+    });
+  </script>
 </body>
-
 </html>
